@@ -1,0 +1,12 @@
+@media (max-width: 760px) {
+  .nav-toggle { display: inline-block; }
+  .primary-nav { display: none; width: 100%; }
+  .primary-nav.open { display: block; }
+  .nav-list { flex-direction: column; }
+  .detail { grid-template-columns: 1fr; }
+  .actions .btn { flex: 1 1 100%; text-align: center; }
+}
+@media (max-width: 340px) { .grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
