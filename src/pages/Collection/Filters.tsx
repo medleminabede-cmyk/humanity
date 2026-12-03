@@ -17,7 +17,7 @@ function Select({ label, value, options, onChange }: SelectProps) {
   return (
     <label className="field">
       {label}
-      <select value={value} onChange={(event) => onChange(event.target.value)}>
+      <select aria-label={label} value={value} onChange={(event) => onChange(event.target.value)}>
         {options.map(([key, text]) => <option key={key} value={key}>{text}</option>)}
       </select>
     </label>

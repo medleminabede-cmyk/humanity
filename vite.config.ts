@@ -25,6 +25,7 @@ export default defineConfig({
   base: './',
   plugins: [react(), contentSecurityPolicy()],
   test: {
+    globals: true,
     include: ['src/tests/**/*.test.{ts,tsx}'],
     coverage: {
       provider: 'v8',
