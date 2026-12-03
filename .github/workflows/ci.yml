@@ -16,6 +16,7 @@ jobs:
           node-version: 22
       # Replace with `npm ci` once package-lock.json is committed.
       - run: npm install
+      - run: npm run typecheck
       - run: npm run test:coverage
       - run: npm run build
       - run: npm run audit

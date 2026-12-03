@@ -5,51 +5,46 @@
 Musée numérique pour La Nuit de l'Info 2026 : six salles, collection avec recherche et filtres,
 frise 2006–2046, visite guidée, passeport et quiz. Les scénarios futurs sont toujours signalés comme fictifs.
 
+Branche `react-typescript` : React 19, TypeScript strict, Vite, CSS. La version JavaScript reste sur `main`.
+
 ## Démarrage
 
 Node.js 20.19 ou plus récent.
 
 ```bash
 npm install
-npm run dev            # développement
-npm run test           # tests unitaires
-npm run test:coverage  # couverture + coverage/lcov.info
-npm run build          # production dans dist/
-npm run preview        # tester le build (CSP active)
+npm run dev
+npm run typecheck
+npm run test
+npm run test:coverage   # génère coverage/lcov.info
+npm run build
+npm run preview         # build de production, CSP active
 ```
 
 Après le premier `npm install`, **committer `package-lock.json`**.
 
-## Fichiers importants
+## Architecture
 
 | Chemin | Rôle |
 |---|---|
-| `index.html` | Structure commune et navigation |
-| `src/js/main.js`, `app.js` | Démarrage, affichage des pages, états d'erreur |
-| `src/js/navigation.js` | Routage par `#`, validation |
-| `src/js/dom.js` | Création sûre des éléments |
-| `src/js/home.js`, `museum.js` | Accueil et salles |
-| `src/js/collections.js`, `search.js` | Collection, fiche détaillée, recherche, filtres, tri |
-| `src/js/timeline.js`, `guided-tour.js` | Frise et visite guidée |
-| `src/js/passport.js`, `storage.js` | Tampons et stockage local |
-| `src/js/quiz.js` | Quiz |
-| `src/data/` | Salles, inventions, questions |
-| `src/tests/` | Tests (un petit faux DOM évite une dépendance) |
-| `public/images/` | Illustrations SVG originales |
-| `docs/TOYOTA.md` | Étapes restantes pour le défi Toyota |
+| `src/main.tsx`, `App.tsx` | Démarrage et choix de la page |
+| `src/components/` | Composants réutilisables |
+| `src/pages/` | Une page par fonctionnalité |
+| `src/data/` | Salles, inventions, périodes, quiz |
+| `src/services/storageService.ts` | Seul accès à `localStorage` |
+| `src/hooks/` | Passeport et routage |
+| `src/utils/` | Logique métier sans interface |
+| `src/tests/` | Tests logiques et tests de composants |
 
-Les images sont dans `public/` (et non `src/assets/`) pour garder des adresses stables.
-
-## Ajouter une invention
-
-Ajouter un objet dans `src/data/inventions.js` et une image `public/images/<id>.svg`.
-Un événement non réalisé doit avoir `status: "fictional"`.
+Dépendances d'exécution : `react` et `react-dom` uniquement. Tailwind et Framer Motion ne sont pas utilisés (le CSS suffit).
 
 ## État de la vérification (3 décembre 2026)
 
 Réalisé sans accès au registre npm :
-- 35 tests réussis avec le lanceur de Node et un substitut temporaire de l'API Vitest ;
-- pages parcourues dans Chromium (1280 px et 360 px), fichiers source servis directement.
+- application compilée avec esbuild et parcourue dans Chromium (1280 px et 360 px) ;
+- tests logiques exécutés avec le lanceur de Node et un substitut temporaire de Vitest ;
+- vérification TypeScript stricte des fichiers sans React uniquement.
 
-**Pas encore exécutés :** `npm install`, Vite (dev et build), Vitest, rapport LCOV de Vitest,
-`npm audit`, GitHub Actions, SonarCloud, pipeline Toyota.
+**Pas encore exécutés :** `npm install`, Vite, Vitest, les tests React Testing Library,
+la vérification TypeScript des fichiers React, la couverture, `npm audit`, GitHub Actions,
+SonarCloud et le pipeline Toyota.
