@@ -49,7 +49,7 @@ export function Layout({ page, path, children }: { page: Page; path: string; chi
       <footer className="site-footer">
         <div className="container">
           <p>HUMANITY 2046 · La Nuit de l&apos;Info 2026 · Fictional scenarios are imagined, not predictions or facts.</p>
-          <p>Your passport stays in this browser. No account, no tracking.</p>
+          <p>Your passport stays in this browser. No account, no tracking. A quiz score is sent online only if you publish it.</p>
         </div>
       </footer>
     </>

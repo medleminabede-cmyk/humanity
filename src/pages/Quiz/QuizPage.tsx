@@ -1,8 +1,12 @@
 import { useState } from 'react';
 import { PageHeader } from '../../components/PageHeader';
+import { Leaderboard } from '../../components/Quiz/Leaderboard';
 import { QuestionPanel } from '../../components/Quiz/QuestionPanel';
 import { questions } from '../../data/quiz';
+import { getConfig } from '../../services/leaderboardService';
 import { answerQuestion, getResult, initialQuiz, nextQuestion } from '../../utils/quiz';
+
+const supabase = getConfig();
 
 export function QuizPage() {
   const [state, setState] = useState(initialQuiz);
@@ -18,6 +22,7 @@ export function QuizPage() {
           <p>{message}</p>
           <button type="button" className="btn" onClick={() => setState(initialQuiz)}>Restart quiz</button>
         </div>
+        {supabase && <Leaderboard config={supabase} score={state.score} />}
       </>
     );
   }
