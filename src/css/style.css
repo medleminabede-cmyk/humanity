@@ -28,7 +28,7 @@ main:focus { outline: none; }
 .nav-list a { display: block; padding: .4rem .75rem; border-radius: 99px; color: var(--muted); text-decoration: none; }
 .nav-list a:hover { color: var(--text); background: var(--card); }
 .nav-list a[aria-current="page"] { color: var(--bg); background: var(--cyan); }
-.nav-toggle { display: none; }
+.btn.nav-toggle { display: none; }
 
 main { padding: 2.5rem 0 4rem; animation: fade .35s ease; }
 @keyframes fade { from { opacity: 0; transform: translateY(8px); } }

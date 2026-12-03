@@ -1,5 +1,5 @@
 @media (max-width: 760px) {
-  .nav-toggle { display: inline-block; }
+  .btn.nav-toggle { display: inline-block; }
   .primary-nav { display: none; width: 100%; }
   .primary-nav.open { display: block; }
   .nav-list { flex-direction: column; }
