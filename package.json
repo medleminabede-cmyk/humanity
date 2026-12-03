@@ -1,21 +1,33 @@
 {
   "name": "humanity-2046",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "description": "A digital museum of human achievements, 2006-2046 (Nuit de l'Info 2026)",
   "type": "module",
   "engines": { "node": ">=20.19" },
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "audit": "npm audit --audit-level=high"
   },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
   "devDependencies": {
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/react": "^16.3.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.0.0",
     "@vitest/coverage-v8": "^3.2.0",
+    "jsdom": "^26.1.0",
+    "typescript": "^5.9.0",
     "vite": "^7.0.0",
     "vitest": "^3.2.0"
   }

@@ -1,17 +1,19 @@
-import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import type { Plugin } from 'vite';
+import { defineConfig } from 'vitest/config';
 
 const CSP = [
   "default-src 'self'",
   "script-src 'self'",
   "style-src 'self'",
-  "img-src 'self'",
+  "img-src 'self' data:",
   "object-src 'none'",
   "base-uri 'none'",
   "form-action 'none'",
 ].join('; ');
 
-/** Adds the Content-Security-Policy to production builds only (the dev server needs inline styles). */
-const contentSecurityPolicy = () => ({
+/** Content-Security-Policy for production builds only (the dev server needs inline code). */
+const contentSecurityPolicy = (): Plugin => ({
   name: 'content-security-policy',
   apply: 'build',
   transformIndexHtml: () => [
@@ -21,15 +23,15 @@ const contentSecurityPolicy = () => ({
 
 export default defineConfig({
   base: './',
-  plugins: [contentSecurityPolicy()],
+  plugins: [react(), contentSecurityPolicy()],
   test: {
-    environment: 'node',
-    include: ['src/tests/**/*.test.js'],
+    include: ['src/tests/**/*.test.{ts,tsx}'],
     coverage: {
       provider: 'v8',
       reporter: ['text', 'lcov'],
       reportsDirectory: 'coverage',
-      include: ['src/js/**/*.js', 'src/data/**/*.js'],
+      include: ['src/**/*.{ts,tsx}'],
+      exclude: ['src/tests/**', 'src/types.ts', 'src/vite-env.d.ts'],
     },
   },
 });

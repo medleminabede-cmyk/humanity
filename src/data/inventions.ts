@@ -1,8 +1,10 @@
+import type { Invention } from '../types';
+
 /**
  * Museum collection. `status` separates real achievements ('historical')
  * from imagined scenarios ('fictional').
  */
-export const inventions = Object.freeze([
+export const inventions: readonly Invention[] = [
   {"id": "iphone", "name": "iPhone smartphone", "room": "technology", "year": 2007, "status": "historical", "creator": "Apple", "description": "A phone controlled mainly through a multi-touch screen, combining calls, web and media.", "context": "Earlier smartphones existed, but most relied on keyboards or styluses.", "impact": "Helped make the touchscreen smartphone and mobile apps part of everyday life."},
   {"id": "alexnet", "name": "AlexNet deep learning breakthrough", "room": "technology", "year": 2012, "status": "historical", "creator": "Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton", "description": "A deep neural network that sharply reduced error rates in the ImageNet image recognition challenge.", "context": "Neural networks were old ideas that gained power with large datasets and graphics processors.", "impact": "Accelerated the adoption of deep learning in vision, speech and many other fields."},
   {"id": "chatgpt", "name": "ChatGPT", "room": "technology", "year": 2022, "status": "historical", "creator": "OpenAI", "description": "A conversational assistant built on a large language model, opened to the public.", "context": "Language models had advanced quickly since the transformer architecture of 2017.", "impact": "Brought generative AI to a very large public and opened debates on work, education and trust."},
@@ -38,4 +40,4 @@ export const inventions = Object.freeze([
   {"id": "roads", "name": "Zero-Fatality Streets", "room": "transport", "year": 2040, "status": "fictional", "creator": "Safe Cities Pact (fictional)", "description": "Street design, public transport and assisted driving combined to prevent deaths.", "context": "Imagined as the fulfilment of long-standing road safety ambitions.", "impact": "In this scenario, children walk to school safely."},
   {"id": "classroom", "name": "Learning for Every Child Network", "room": "society", "year": 2030, "status": "fictional", "creator": "Open Schools Union (fictional)", "description": "Community classrooms with local teachers, free materials and solar connectivity.", "context": "Imagined as a push toward the education goals set for 2030.", "impact": "In this scenario, access to school becomes universal."},
   {"id": "assembly", "name": "Global Citizens Assembly", "room": "society", "year": 2046, "status": "fictional", "creator": "Humanity Forum (fictional)", "description": "Randomly selected citizens from every region advise on shared challenges.", "context": "Imagined as an extension of local citizens' assemblies.", "impact": "In this scenario, long-term decisions gain a wider voice."},
-]);
+];

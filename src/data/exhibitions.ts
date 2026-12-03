@@ -1,5 +1,7 @@
+import type { Room, RoomId } from '../types';
+
 /** The six exhibition rooms of the museum. */
-export const rooms = Object.freeze([
+export const rooms: readonly Room[] = [
   {
     id: 'technology', icon: '🤖', name: 'Technology and Artificial Intelligence', short: 'Technology & AI',
     description: 'From pocket computers to machines that learn: how software changed the way we think, create and communicate.',
@@ -30,8 +32,8 @@ export const rooms = Object.freeze([
     description: 'Free learning, shared goals and the people who defended the right to education.',
     intro: 'The final room reminds us that progress counts only when people can share it.',
   },
-]);
+];
 
-export const roomIds = Object.freeze(rooms.map((room) => room.id));
+export const roomIds: readonly RoomId[] = rooms.map((room) => room.id);
 
-export const findRoom = (id) => rooms.find((room) => room.id === id) ?? null;
+export const findRoom = (id: string): Room | null => rooms.find((room) => room.id === id) ?? null;

@@ -6,38 +6,10 @@
   <meta name="description" content="HUMANITY 2046, a digital museum of human achievements from 2006 to 2046.">
   <title>HUMANITY 2046 – The Museum of Human Achievements</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="/src/css/style.css">
-  <link rel="stylesheet" href="/src/css/responsive.css">
 </head>
 <body>
-  <button type="button" class="btn skip-link" id="skip-link">Skip to content</button>
-  <header class="site-header">
-    <div class="container">
-      <a class="brand" href="#/">HUMANITY 2046</a>
-      <button type="button" class="btn btn-ghost nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
-      <nav class="primary-nav" id="primary-nav" aria-label="Main">
-        <ul class="nav-list">
-          <li><a href="#/" data-section="home">Home</a></li>
-          <li><a href="#/museum" data-section="museum">Museum</a></li>
-          <li><a href="#/collection" data-section="collection">Collection</a></li>
-          <li><a href="#/timeline" data-section="timeline">Timeline</a></li>
-          <li><a href="#/tour" data-section="tour">Guided tour</a></li>
-          <li><a href="#/passport" data-section="passport">Passport</a></li>
-          <li><a href="#/quiz" data-section="quiz">Quiz</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-  <main id="app" class="container" tabindex="-1">
-    <p role="status">Loading the museum…</p>
-    <noscript><p>This museum needs JavaScript to open its rooms.</p></noscript>
-  </main>
-  <footer class="site-footer">
-    <div class="container">
-      <p>HUMANITY 2046 · La Nuit de l'Info 2026 · Achievements marked “Fictional scenario” are imagined, not predictions or facts.</p>
-      <p>Your passport stays in this browser. No account, no tracking.</p>
-    </div>
-  </footer>
-  <script type="module" src="/src/js/main.js"></script>
+  <div id="root"><p role="status">Loading the museum…</p></div>
+  <noscript><p>This museum needs JavaScript to open its rooms.</p></noscript>
+  <script type="module" src="/src/main.tsx"></script>
 </body>
 </html>
