@@ -1,6 +1,8 @@
+import { Icon, type IconName } from '../../components/Icon';
 import { InventionGrid } from '../../components/InventionCard/InventionGrid';
 import { RoomCard } from '../../components/MuseumRoom/RoomCard';
 import { rooms } from '../../data/exhibitions';
+import { useLocale } from '../../hooks/useLocale';
 import { findInvention, getStats } from '../../utils/museum';
 import type { Invention } from '../../types';
 
@@ -9,35 +11,39 @@ const featured = ['crispr', 'jwst', 'mrna']
   .filter((item): item is Invention => item !== null);
 
 export function Home() {
+  const { t } = useLocale();
   const stats = getStats();
-  const figures = [
-    [stats.rooms, 'exhibition rooms'],
-    [stats.exhibits, 'exhibits'],
-    [stats.real, 'real achievements'],
-    [stats.fictional, 'fictional scenarios'],
-  ] as const;
+  const figures: readonly (readonly [IconName, number, string])[] = [
+    ['museum', stats.rooms, t('home.statRooms')],
+    ['folder', stats.exhibits, t('home.statExhibits')],
+    ['check-circle', stats.real, t('home.statReal')],
+    ['sparkles', stats.fictional, t('home.statFictional')],
+  ];
   return (
     <>
       <section className="hero">
-        <p className="eyebrow">The Museum of Human Achievements</p>
+        <p className="eyebrow">{t('home.eyebrow')}</p>
         <h1>HUMANITY 2046</h1>
-        <p className="lead">Discover yesterday&apos;s achievements, explore today&apos;s innovations, imagine tomorrow&apos;s world.</p>
-        <p className="lead">You leave 2026, travel to 2046, and return to share what you saw. Real achievements and imagined futures are always labelled.</p>
+        <p className="lead">{t('home.lead1')}</p>
+        <p className="lead">{t('home.lead2')}</p>
         <div className="actions">
-          <a className="btn" href="#/museum">Explore Museum</a>
-          <a className="btn btn-ghost" href="#/timeline/2036-2046">Discover the Future</a>
+          <a className="btn" href="#/museum">{t('home.exploreMuseum')}</a>
+          <a className="btn btn-ghost" href="#/timeline/2036-2046">{t('home.discoverFuture')}</a>
         </div>
       </section>
       <div className="stats">
-        {figures.map(([value, label]) => (
-          <div className="stat" key={label}><strong>{value}</strong>{label}</div>
+        {figures.map(([icon, value, label]) => (
+          <div className="stat" key={label}>
+            <Icon name={icon} size={26} className="stat-icon" />
+            <strong>{value}</strong>{label}
+          </div>
         ))}
       </div>
-      <h2>Featured inventions</h2>
+      <h2>{t('home.featuredInventions')}</h2>
       <InventionGrid items={featured} />
-      <h2>Exhibition previews</h2>
+      <h2>{t('home.exhibitionPreviews')}</h2>
       <ul className="grid">{rooms.slice(0, 3).map((room) => <RoomCard key={room.id} room={room} />)}</ul>
-      <div className="actions"><a className="btn" href="#/museum">See all six rooms</a></div>
+      <div className="actions"><a className="btn" href="#/museum">{t('home.seeAllRooms')}</a></div>
     </>
   );
 }

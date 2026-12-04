@@ -10,7 +10,7 @@ const CSP = [
   "object-src 'none'",
   "base-uri 'none'",
   "form-action 'none'",
-  "connect-src 'self' https://*.supabase.co",
+  "connect-src 'self'",
 ].join('; ');
 
 /** Content-Security-Policy for production builds only (the dev server needs inline code). */
@@ -27,8 +27,6 @@ export default defineConfig({
   plugins: [react(), contentSecurityPolicy()],
   test: {
     globals: true,
-    // Tests never talk to a real project, even if .env.local exists.
-    env: { VITE_SUPABASE_URL: '', VITE_SUPABASE_PUBLISHABLE_KEY: '' },
     include: ['src/tests/**/*.test.{ts,tsx}'],
     coverage: {
       provider: 'v8',

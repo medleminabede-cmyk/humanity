@@ -4,8 +4,11 @@ import { PageHeader } from './components/PageHeader';
 import { findRoom } from './data/exhibitions';
 import { periods } from './data/timeline';
 import { useHashRoute } from './hooks/useHashRoute';
+import { LocaleProvider, useLocale } from './hooks/useLocale';
+import { ThemeProvider } from './hooks/useTheme';
 import { Collection } from './pages/Collection/Collection';
 import { InventionPage } from './pages/Collection/InventionPage';
+import { CreditsPage } from './pages/Credits/CreditsPage';
 import { Home } from './pages/Home/Home';
 import { Museum } from './pages/Museum/Museum';
 import { RoomPage } from './pages/Museum/RoomPage';
@@ -25,6 +28,7 @@ function resolvePage({ page, param }: Route) {
     case 'tour': return <Tour />;
     case 'passport': return <PassportPage />;
     case 'quiz': return <QuizPage />;
+    case 'credits': return <CreditsPage />;
     case 'room': {
       const room = findRoom(param ?? '');
       return room && <RoomPage room={room} />;
@@ -41,20 +45,31 @@ function resolvePage({ page, param }: Route) {
   }
 }
 
-export function App() {
+function AppContent() {
   const route = useHashRoute();
   const content = resolvePage(route);
   const path = `${route.page}/${route.param ?? ''}`;
+  const { t } = useLocale();
   return (
     <Layout page={content ? route.page : 'notfound'} path={path}>
       <ErrorBoundary key={path}>
         {content ?? (
           <>
-            <PageHeader title="Page not found" lead="This room does not exist in the museum." />
-            <a className="btn" href="#/">Back to the entrance</a>
+            <PageHeader title={t('notFound.title')} lead={t('notFound.lead')} />
+            <a className="btn" href="#/">{t('notFound.back')}</a>
           </>
         )}
       </ErrorBoundary>
     </Layout>
+  );
+}
+
+export function App() {
+  return (
+    <ThemeProvider>
+      <LocaleProvider>
+        <AppContent />
+      </LocaleProvider>
+    </ThemeProvider>
   );
 }

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { InventionGrid } from '../../components/InventionCard/InventionGrid';
 import { PageHeader } from '../../components/PageHeader';
 import { inventions } from '../../data/inventions';
+import { useLocale } from '../../hooks/useLocale';
 import { defaultCriteria, queryCollection, type Criteria } from '../../utils/search';
 import { Filters } from './Filters';
 
@@ -9,6 +10,7 @@ import { Filters } from './Filters';
 let remembered: Criteria = defaultCriteria;
 
 export function Collection() {
+  const { t } = useLocale();
   const [criteria, setCriteria] = useState(remembered);
   const apply = (next: Criteria) => {
     remembered = next;
@@ -17,12 +19,18 @@ export function Collection() {
   const found = queryCollection(inventions, criteria);
   return (
     <>
-      <PageHeader title="Invention collection" lead="Search, filter and sort every exhibit." />
-      <Filters criteria={criteria} onChange={(changes) => apply({ ...criteria, ...changes })} />
-      <button type="button" className="btn btn-ghost" onClick={() => apply(defaultCriteria)}>Clear filters</button>
-      <p role="status" className="meta">
-        {found.length === 0 ? 'No exhibit matches these filters.' : `${found.length} exhibit${found.length > 1 ? 's' : ''}`}
-      </p>
+      <PageHeader title={t('collection.title')} lead={t('collection.lead')} />
+      <div className="toolbar">
+        <Filters criteria={criteria} onChange={(changes) => apply({ ...criteria, ...changes })} />
+        <div className="toolbar-row">
+          <p role="status" className="meta result-count">
+            {found.length === 0
+              ? t('collection.noMatches')
+              : t(found.length > 1 ? 'collection.exhibitPlural' : 'collection.exhibitSingular', { count: found.length })}
+          </p>
+          <button type="button" className="btn btn-ghost" onClick={() => apply(defaultCriteria)}>{t('collection.clearFilters')}</button>
+        </div>
+      </div>
       <InventionGrid items={found} />
     </>
   );

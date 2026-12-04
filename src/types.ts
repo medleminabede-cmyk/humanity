@@ -1,9 +1,10 @@
 export type RoomId = 'technology' | 'medicine' | 'space' | 'environment' | 'transport' | 'society';
 export type Status = 'historical' | 'fictional';
+export type Locale = 'en' | 'fr' | 'ar';
+export type ThemePreference = 'light' | 'dark' | 'system';
 
 export interface Room {
   id: RoomId;
-  icon: string;
   name: string;
   short: string;
   description: string;

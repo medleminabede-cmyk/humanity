@@ -1,3 +1,4 @@
+import { useLocale } from '../../hooks/useLocale';
 import { rooms } from '../../data/exhibitions';
 import { inventions } from '../../data/inventions';
 import { MAX_QUERY_LENGTH, SORT_LABELS, type Criteria } from '../../utils/search';
@@ -30,27 +31,28 @@ interface Props {
 }
 
 export function Filters({ criteria, onChange }: Props) {
+  const { t } = useLocale();
   return (
     <div className="filters" role="search">
       <label className="field">
-        Search
+        {t('filters.search')}
         <input
           type="search"
           value={criteria.query}
           maxLength={MAX_QUERY_LENGTH}
           autoComplete="off"
-          placeholder="Name, inventor, year…"
+          placeholder={t('filters.searchPlaceholder')}
           onChange={(event) => onChange({ query: event.target.value })}
         />
       </label>
-      <Select label="Category" value={criteria.room} onChange={(room) => onChange({ room })}
-        options={[['', 'All categories'], ...rooms.map((room) => [room.id, room.short] as const)]} />
-      <Select label="Status" value={criteria.status} onChange={(status) => onChange({ status })}
-        options={[['', 'All'], ['historical', 'Real'], ['fictional', 'Fictional']]} />
-      <Select label="From year" value={criteria.from} onChange={(from) => onChange({ from })} options={[['', 'Any'], ...years]} />
-      <Select label="To year" value={criteria.to} onChange={(to) => onChange({ to })} options={[['', 'Any'], ...years]} />
-      <Select label="Sort by" value={criteria.sort} onChange={(sort) => onChange({ sort: sort as Criteria['sort'] })}
-        options={Object.entries(SORT_LABELS)} />
+      <Select label={t('filters.category')} value={criteria.room} onChange={(room) => onChange({ room })}
+        options={[['', t('filters.allCategories')], ...rooms.map((room) => [room.id, room.short] as const)]} />
+      <Select label={t('filters.status')} value={criteria.status} onChange={(status) => onChange({ status })}
+        options={[['', t('filters.all')], ['historical', t('filters.real')], ['fictional', t('filters.fictional')]]} />
+      <Select label={t('filters.fromYear')} value={criteria.from} onChange={(from) => onChange({ from })} options={[['', t('filters.any')], ...years]} />
+      <Select label={t('filters.toYear')} value={criteria.to} onChange={(to) => onChange({ to })} options={[['', t('filters.any')], ...years]} />
+      <Select label={t('filters.sortBy')} value={criteria.sort} onChange={(sort) => onChange({ sort: sort as Criteria['sort'] })}
+        options={Object.keys(SORT_LABELS).map((key) => [key, t(`sort.${key}`)] as const)} />
     </div>
   );
 }

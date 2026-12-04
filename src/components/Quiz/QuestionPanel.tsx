@@ -1,3 +1,5 @@
+import { useLocale } from '../../hooks/useLocale';
+import { Icon } from '../Icon';
 import type { Question } from '../../types';
 
 interface Props {
@@ -16,10 +18,12 @@ function optionClass(choice: number, selected: number | null, answer: number): s
 }
 
 export function QuestionPanel({ question, selected, isLast, onAnswer, onNext }: Props) {
+  const { t } = useLocale();
   const answered = selected !== null;
-  const verdict = selected === question.answer
-    ? '✅ Correct.'
-    : `❌ Not quite. Answer: ${question.options[question.answer]}.`;
+  const isCorrect = selected === question.answer;
+  const verdict = isCorrect
+    ? t('quiz.correct')
+    : t('quiz.incorrect', { answer: question.options[question.answer] ?? '' });
   return (
     <div className="panel">
       <fieldset>
@@ -36,9 +40,16 @@ export function QuestionPanel({ question, selected, isLast, onAnswer, onNext }: 
           </button>
         ))}
       </fieldset>
-      <p role="status">{answered ? `${verdict} ${question.explanation}` : ''}</p>
+      <p role="status" className="quiz-verdict">
+        {answered && (
+          <>
+            <Icon name={isCorrect ? 'check-circle' : 'close'} size={18} className={isCorrect ? 'verdict-ok' : 'verdict-bad'} />
+            {`${verdict} ${question.explanation}`}
+          </>
+        )}
+      </p>
       <button type="button" className="btn" disabled={!answered} onClick={onNext}>
-        {isLast ? 'See results' : 'Next question'}
+        {isLast ? t('quiz.seeResults') : t('quiz.nextQuestion')}
       </button>
     </div>
   );

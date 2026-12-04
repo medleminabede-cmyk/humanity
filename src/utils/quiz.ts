@@ -19,10 +19,14 @@ export function answerQuestion(state: QuizState, choice: number, questions: read
 export const nextQuestion = (state: QuizState): QuizState =>
   state.selected === null ? state : { ...state, index: state.index + 1, selected: null };
 
+export type ResultTier = 'retry' | 'good' | 'excellent';
+
+/** `message` keeps its historical English text for compatibility; `tier` lets the UI translate it. */
 export function getResult(score: number, total: number) {
   const percent = total > 0 ? Math.round((score / total) * 100) : 0;
+  let tier: ResultTier = 'retry';
   let message = 'Visit the rooms again and give it another try.';
-  if (percent >= 80) message = 'Excellent! You are a true time traveler.';
-  else if (percent >= 50) message = 'Well done. A few rooms still hold secrets.';
-  return { percent, message };
+  if (percent >= 80) { tier = 'excellent'; message = 'Excellent! You are a true time traveler.'; }
+  else if (percent >= 50) { tier = 'good'; message = 'Well done. A few rooms still hold secrets.'; }
+  return { percent, tier, message };
 }

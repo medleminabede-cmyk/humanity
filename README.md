@@ -48,18 +48,3 @@ Réalisé sans accès au registre npm :
 **Pas encore exécutés :** `npm install`, Vite, Vitest, les tests React Testing Library,
 la vérification TypeScript des fichiers React, la couverture, `npm audit`, GitHub Actions,
 SonarCloud et le pipeline Toyota.
-
-## Supabase (leaderboard du quiz, facultatif)
-
-Sans configuration, le musée fonctionne et le classement est masqué.
-
-1. Créer un projet sur supabase.com.
-2. SQL Editor : exécuter `supabase/schema.sql`.
-3. `cp .env.example .env.local`, puis renseigner l'URL du projet et la clé **publishable** (ou `anon`).
-4. Relancer `npm run dev`.
-
-La clé publishable est visible dans le navigateur : la protection repose sur les règles RLS.
-Ne jamais utiliser une clé `secret` ou `service_role`.
-Pour un site déployé, définir les deux variables au moment du build.
-
-Le client Supabase n'est pas installé : le service utilise `fetch` sur l'API REST.

@@ -7,6 +7,7 @@ import { ErrorBoundary } from '../components/ErrorBoundary';
 import { roomIds, rooms } from '../data/exhibitions';
 import { inventions } from '../data/inventions';
 import { questions } from '../data/quiz';
+import { LocaleProvider } from '../hooks/useLocale';
 import { loadVisited, saveVisited } from '../services/storageService';
 import { buildTour } from '../utils/museum';
 
@@ -31,7 +32,7 @@ describe('components', () => {
 
   it('renders an invention card with its status', () => {
     const invention = inventions.find((item) => item.status === 'fictional')!;
-    render(<ul><InventionCard invention={invention} /></ul>);
+    render(<LocaleProvider><ul><InventionCard invention={invention} /></ul></LocaleProvider>);
     expect(screen.getByText('FICTIONAL FUTURE SCENARIO')).toBeTruthy();
     expect(screen.getByRole('link', { name: `Details: ${invention.name}` })).toBeTruthy();
   });

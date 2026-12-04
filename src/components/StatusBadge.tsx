@@ -1,6 +1,7 @@
+import { useLocale } from '../hooks/useLocale';
 import type { Status } from '../types';
-import { STATUS_LABELS } from '../utils/museum';
 
 export function StatusBadge({ status }: { status: Status }) {
-  return <span className={`badge badge-${status}`}>{STATUS_LABELS[status]}</span>;
+  const { t } = useLocale();
+  return <span className={`badge badge-${status}`}>{t(`status.${status}`)}</span>;
 }

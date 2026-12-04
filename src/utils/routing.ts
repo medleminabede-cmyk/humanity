@@ -1,4 +1,4 @@
-export const PAGES = ['home', 'museum', 'room', 'collection', 'invention', 'timeline', 'tour', 'passport', 'quiz'] as const;
+export const PAGES = ['home', 'museum', 'room', 'collection', 'invention', 'timeline', 'tour', 'passport', 'quiz', 'credits'] as const;
 
 export type Page = (typeof PAGES)[number] | 'notfound';
 

@@ -1,13 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
+import { Icon } from '../../components/Icon';
 import { Image } from '../../components/Image';
 import { PageHeader } from '../../components/PageHeader';
 import { StatusBadge } from '../../components/StatusBadge';
+import { useLocale } from '../../hooks/useLocale';
 import { usePassport } from '../../hooks/usePassport';
 import { buildTour, moveStep } from '../../utils/museum';
 
 const steps = buildTour();
 
 export function Tour() {
+  const { t } = useLocale();
   // null: not started; steps.length: finished.
   const [index, setIndex] = useState<number | null>(null);
   const { stamp } = usePassport();
@@ -23,8 +26,8 @@ export function Tour() {
   if (index === null) {
     return (
       <>
-        <PageHeader title="Guided tour" lead={`Your guide leads you through six rooms in ${steps.length} stops.`} />
-        <button type="button" className="btn" onClick={() => setIndex(0)}>Start the guided tour</button>
+        <PageHeader title={t('tour.title')} lead={t('tour.intro', { count: steps.length })} />
+        <button type="button" className="btn" onClick={() => setIndex(0)}>{t('tour.start')}</button>
       </>
     );
   }
@@ -32,11 +35,11 @@ export function Tour() {
   if (!step) {
     return (
       <>
-        <PageHeader title="Tour complete" lead="You are back in the present. Share what you discovered." />
+        <PageHeader title={t('tour.complete')} lead={t('tour.completeLead')} />
         <div className="actions">
-          <a className="btn" href="#/passport">See my passport</a>
-          <a className="btn btn-ghost" href="#/quiz">Take the quiz</a>
-          <button type="button" className="btn btn-ghost" onClick={() => setIndex(0)}>Restart tour</button>
+          <a className="btn" href="#/passport">{t('tour.seePassport')}</a>
+          <a className="btn btn-ghost" href="#/quiz">{t('tour.takeQuiz')}</a>
+          <button type="button" className="btn btn-ghost" onClick={() => setIndex(0)}>{t('tour.restart')}</button>
         </div>
       </>
     );
@@ -46,9 +49,12 @@ export function Tour() {
   const last = index === steps.length - 1;
   return (
     <>
-      <PageHeader title="Guided tour" />
-      <p className="meta">{`Stop ${index + 1} of ${steps.length} · ${room.icon} ${room.short}`}</p>
-      <progress max={steps.length} value={index + 1} aria-label="Tour progress" />
+      <PageHeader title={t('tour.title')} />
+      <p className="meta">
+        <Icon name={room.id} size={18} className="meta-icon" />
+        {t('tour.stop', { index: index + 1, total: steps.length, room: room.short })}
+      </p>
+      <progress max={steps.length} value={index + 1} aria-label={t('tour.progress')} />
       <div className="panel">
         <Image key={item?.id ?? room.id} name={item?.id ?? `room-${room.id}`} alt="" />
         <h2 ref={heading} tabIndex={-1}>{item?.name ?? room.name}</h2>
@@ -57,9 +63,9 @@ export function Tour() {
         <p>{item?.impact ?? room.description}</p>
         <div className="actions">
           <button type="button" className="btn btn-ghost" disabled={index === 0}
-            onClick={() => setIndex(moveStep(index, -1, steps.length))}>Previous</button>
-          <button type="button" className="btn" onClick={() => setIndex(index + 1)}>{last ? 'Finish tour' : 'Next'}</button>
-          <button type="button" className="btn btn-ghost" onClick={() => setIndex(steps.length)}>End tour</button>
+            onClick={() => setIndex(moveStep(index, -1, steps.length))}>{t('tour.previous')}</button>
+          <button type="button" className="btn" onClick={() => setIndex(index + 1)}>{last ? t('tour.finish') : t('tour.next')}</button>
+          <button type="button" className="btn btn-ghost" onClick={() => setIndex(steps.length)}>{t('tour.end')}</button>
         </div>
       </div>
     </>

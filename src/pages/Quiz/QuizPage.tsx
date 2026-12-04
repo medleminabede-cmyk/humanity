@@ -1,36 +1,38 @@
 import { useState } from 'react';
 import { PageHeader } from '../../components/PageHeader';
-import { Leaderboard } from '../../components/Quiz/Leaderboard';
 import { QuestionPanel } from '../../components/Quiz/QuestionPanel';
+import { useLocale } from '../../hooks/useLocale';
 import { questions } from '../../data/quiz';
-import { getConfig } from '../../services/leaderboardService';
 import { answerQuestion, getResult, initialQuiz, nextQuestion } from '../../utils/quiz';
 
-const supabase = getConfig();
+const RESULT_KEYS = { retry: 'quiz.resultRetry', good: 'quiz.resultGood', excellent: 'quiz.resultExcellent' } as const;
 
 export function QuizPage() {
+  const { t } = useLocale();
   const [state, setState] = useState(initialQuiz);
   const question = questions[state.index];
 
   if (!question) {
-    const { percent, message } = getResult(state.score, questions.length);
+    const { percent, tier } = getResult(state.score, questions.length);
     return (
       <>
-        <PageHeader title="Quiz results" />
+        <PageHeader title={t('quiz.resultsTitle')} />
         <div className="panel">
-          <h2>{`Your score: ${state.score} / ${questions.length} (${percent}%)`}</h2>
-          <p>{message}</p>
-          <button type="button" className="btn" onClick={() => setState(initialQuiz)}>Restart quiz</button>
+          <h2>{t('quiz.scoreHeading', { score: state.score, total: questions.length, percent })}</h2>
+          <p>{t(RESULT_KEYS[tier])}</p>
+          <button type="button" className="btn" onClick={() => setState(initialQuiz)}>{t('quiz.restart')}</button>
         </div>
-        {supabase && <Leaderboard config={supabase} score={state.score} />}
       </>
     );
   }
 
   return (
     <>
-      <PageHeader title="Museum quiz" />
-      <p className="meta">{`Question ${state.index + 1} of ${questions.length} · Score ${state.score}`}</p>
+      <PageHeader title={t('quiz.title')} />
+      <div className="progress-row">
+        <progress max={questions.length} value={state.index} aria-label={t('quiz.progress')} />
+        <p className="meta">{t('quiz.questionMeta', { index: state.index + 1, total: questions.length, score: state.score })}</p>
+      </div>
       <QuestionPanel
         key={state.index}
         question={question}
